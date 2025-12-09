@@ -26,6 +26,15 @@
       "location": "Auditorium",
       "image": "/images/ssr-at-scale.png",
       "speakers": ["Jessica Janiuk"]
+    },
+    {
+      "title": "Make Angular Work For You",
+      "description": "Think Angular doesn't make sense for your company? WRONG",
+      "date": "2026-02-11T10:30",
+      "location": "Philadelphia, PA",
+      "speakers": ["Mark Techson", "Cory Aiken"],
+      "image": "/images/event5.png",
+      "id": "1yQFWYy"
     }
   ],
   "tickets": []

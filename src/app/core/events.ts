@@ -1,6 +1,7 @@
 import { HttpClient, httpResource } from '@angular/common/http';
 import { inject, Injectable, Signal } from '@angular/core';
 import { Observable } from 'rxjs';
+import { CreateEventForm } from '../features/admin/create-event';
 import { DevFestEvent } from '../models/event.model';
 
 @Injectable({
@@ -28,5 +29,9 @@ export class EventsService {
 
   deleteEvent(eventId: string): Observable<void> {
     return this.http.delete<void>(`${this.api}/${eventId}`);
+  }
+
+  createEvent(eventData: CreateEventForm) {
+    return this.http.post(`${this.api}`, eventData);
   }
 }
