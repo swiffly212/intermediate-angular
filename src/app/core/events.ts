@@ -3,12 +3,14 @@ import { inject, Injectable, Signal } from '@angular/core';
 import { Observable } from 'rxjs';
 import { CreateEventForm } from '../features/admin/create-event';
 import { DevFestEvent } from '../models/event.model';
+import { API_URL } from './tokens';
 
 @Injectable({
   providedIn: 'root',
 })
 export class EventsService {
-  private api = 'http://localhost:3000/events';
+  private url = inject(API_URL);
+  private api = `${this.url}/events`;
   http = inject(HttpClient);
 
   // HTTP Resource will abort any request that was in flight if the signal it is subscribed to is changed; at this point, we cannot control that
