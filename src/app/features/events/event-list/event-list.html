@@ -1,0 +1,31 @@
+<div class="mb-8">
+  <h1 class="text-3xl font-bold text-gray-900 mb-4">Upcoming Events</h1>
+  <app-search-bar [(query)]="searchQuery"></app-search-bar>
+</div>
+
+<!-- TODO Mod 2: Wrap in @if (events.isLoading()) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  @if (events?.hasValue()) {
+    @for (event of events.value(); track event?.id) {
+      <app-event-card
+        [title]="event.title"
+        [image]="event.image"
+        [date]="event?.date"
+        [id]="event.id"
+        (delete)="deleteEvent(event.id)"
+      ></app-event-card>
+    }
+  }
+  <!-- <app-event-card
+    title="Angular Keynote"
+    image="/images/angular-keynote.png"
+    date="2025-12-10T09:00:00.000Z"
+    (removeEvent)="console.log('Delete clicked')"
+  />
+  <app-event-card
+    title="Signals Deepdive"
+    image="/images/signals-deep-dive.png"
+    (removeEvent)="console.log('Delete clicked')"
+  /> -->
+  <!-- <app-event-card /> -->
+</div>
